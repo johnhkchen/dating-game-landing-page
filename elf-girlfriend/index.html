@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elf Girlfriend — Fantasy Dating</title>
+  <link rel="stylesheet" href="../reset.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a1a0f;
+      --bg-mid: #0f2818;
+      --gold: #d4a847;
+      --gold-hover: #e8c36a;
+      --gold-glow: rgba(212, 168, 71, 0.3);
+      --ivory: #f5f0e8;
+      --sage: #8fbc8f;
+      --card-bg: rgba(15, 40, 24, 0.6);
+      --font-display: 'Cinzel', serif;
+      --font-body: 'Cormorant Garamond', serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(15, 60, 30, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(20, 50, 20, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 80%, rgba(10, 40, 20, 0.4) 0%, transparent 50%);
+      color: var(--ivory);
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 20px var(--gold-glow), 0 0 40px rgba(212, 168, 71, 0.1); }
+      50% { box-shadow: 0 0 30px var(--gold-glow), 0 0 60px rgba(212, 168, 71, 0.2); }
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    .hero-ornament {
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 0.5em;
+      margin-bottom: 1.5rem;
+      opacity: 0.7;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      text-shadow: 0 0 30px rgba(212, 168, 71, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--sage);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .cta {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--bg-deep);
+      background: var(--gold);
+      padding: 1rem 2.5rem;
+      border-radius: 4px;
+      animation: glow-pulse 3s ease-in-out infinite;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .cta:hover {
+      background: var(--gold-hover);
+    }
+
+    .hero-separator {
+      margin-top: 3rem;
+      font-size: 1.25rem;
+      color: var(--gold);
+      opacity: 0.4;
+      letter-spacing: 0.4em;
+    }
+
+    /* Features */
+
+    .features {
+      padding: 4rem 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-align: center;
+      letter-spacing: 0.05em;
+      margin-bottom: 2.5rem;
+      text-shadow: 0 0 20px rgba(212, 168, 71, 0.2);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 168, 71, 0.15);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(212, 168, 71, 0.4);
+      box-shadow: 0 0 25px rgba(212, 168, 71, 0.1);
+    }
+
+    .feature-icon {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    .feature-card p {
+      font-size: 1.05rem;
+      color: var(--sage);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(212, 168, 71, 0.1);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    footer a {
+      color: var(--sage);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    footer p {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: rgba(143, 188, 143, 0.4);
+    }
+
+    /* Desktop */
+
+    @media (min-width: 768px) {
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+
+      .tagline {
+        font-size: 1.35rem;
+      }
+
+      .cta {
+        font-size: 1rem;
+        padding: 1.1rem 3rem;
+      }
+
+      .features {
+        padding: 5rem 2rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      .feature-card {
+        padding: 2.5rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-ornament">&#10043; &#10043; &#10043;</div>
+    <h1>Find Your Elf Girlfriend</h1>
+    <p class="tagline">Where enchantment meets romance</p>
+    <a href="#features" class="cta">Begin Your Quest</a>
+    <div class="hero-separator">&#9830; &#9830; &#9830;</div>
+  </header>
+
+  <main>
+    <section id="features" class="features">
+      <h2 class="section-title">Why Choose Enchantment?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">&#10024;</span>
+          <h3>Enchanted Connections</h3>
+          <p>Our ancient matchmaking weaves fate and affinity together, pairing you with an elven companion whose heart resonates with yours.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#127769;</span>
+          <h3>Moonlit Adventures</h3>
+          <p>Wander through starlit glades and enchanted forests on unforgettable dates crafted from the magic of the old world.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#127807;</span>
+          <h3>Eternal Bonds</h3>
+          <p>Elven love is timeless. Build a connection that deepens with every shared moment, growing stronger across the ages.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../">&larr; Back to all concepts</a>
+    <p>Dating Game &mdash; Elf Girlfriend Concept</p>
+  </footer>
+</body>
+</html>

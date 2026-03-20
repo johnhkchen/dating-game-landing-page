@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vampire Boyfriend — Dating Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../reset.css">
+  <style>
+    body {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      background: #0a0a0a;
+      color: #e8e0d8;
+    }
+
+    /* ── Nav ─────────────────────────────────────────── */
+
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.25rem 2rem;
+      z-index: 10;
+    }
+
+    nav a {
+      color: #9a8a8a;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #e8e0d8;
+    }
+
+    /* ── Hero ────────────────────────────────────────── */
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 30%, rgba(139, 0, 0, 0.15) 0%, transparent 70%),
+        linear-gradient(180deg, #0a0a0a 0%, #1a1015 50%, #0a0a0a 100%);
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e8e0d8;
+      text-shadow: 0 0 40px rgba(139, 0, 0, 0.4);
+      line-height: 1.1;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: #9a8a8a;
+      margin-top: 1.25rem;
+      max-width: 480px;
+    }
+
+    .hero .divider {
+      margin-top: 2rem;
+      font-size: 1.25rem;
+      color: #c9a84c;
+      letter-spacing: 0.5em;
+      user-select: none;
+    }
+
+    /* ── Features ────────────────────────────────────── */
+
+    .features {
+      padding: 6rem 2rem;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .features-heading {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .features-heading h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .features-heading .accent-line {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: #c9a84c;
+      letter-spacing: 0.4em;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: rgba(26, 16, 21, 0.7);
+      border: 1px solid rgba(139, 0, 0, 0.25);
+      border-radius: 8px;
+      padding: 2.25rem 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .feature-card:hover {
+      border-color: rgba(196, 30, 58, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .feature-card .icon {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      display: block;
+      color: #c9a84c;
+    }
+
+    .feature-card h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-card p {
+      color: #9a8a8a;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    /* ── CTA ─────────────────────────────────────────── */
+
+    .cta {
+      text-align: center;
+      padding: 5rem 2rem 6rem;
+      background:
+        radial-gradient(ellipse 50% 60% at 50% 80%, rgba(139, 0, 0, 0.1) 0%, transparent 70%);
+    }
+
+    .cta h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      letter-spacing: 0.04em;
+      margin-bottom: 2rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e8e0d8;
+      background: #8b0000;
+      border: 1px solid #c9a84c;
+      border-radius: 4px;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.3s;
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    .cta-button:hover {
+      background: #a01020;
+      box-shadow: 0 0 25px rgba(139, 0, 0, 0.5), 0 0 6px rgba(201, 168, 76, 0.3);
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(139, 0, 0, 0.2); }
+      50%      { box-shadow: 0 0 18px rgba(139, 0, 0, 0.35); }
+    }
+
+    /* ── Footer ──────────────────────────────────────── */
+
+    footer {
+      border-top: 1px solid rgba(139, 0, 0, 0.2);
+      padding: 2rem;
+      text-align: center;
+      color: #9a8a8a;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #9a8a8a;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #e8e0d8;
+    }
+
+    footer .brand {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: #5a4a4a;
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.25rem;
+      }
+
+      .hero {
+        padding: 2rem 1.25rem;
+      }
+
+      .features {
+        padding: 4rem 1.25rem;
+      }
+
+      .features-heading {
+        margin-bottom: 2.5rem;
+      }
+
+      .cta {
+        padding: 3.5rem 1.25rem 4.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="../">&larr; Back to all explorations</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h1>Vampire<br>Boyfriend</h1>
+      <p class="tagline">Some loves are eternal. Are you ready to surrender to the night?</p>
+      <span class="divider" aria-hidden="true">✦ ✦ ✦</span>
+    </section>
+
+    <section class="features">
+      <div class="features-heading">
+        <h2>Why Choose the Dark Side</h2>
+        <span class="accent-line" aria-hidden="true">✦ ✦ ✦</span>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">🌙</span>
+          <h3>Midnight Encounters</h3>
+          <p>Stolen glances across candlelit ballrooms. Every encounter pulls you deeper into his world of shadow and desire.</p>
+        </div>
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">🥀</span>
+          <h3>Forbidden Romance</h3>
+          <p>A love that defies the living and the undead. The danger only makes the passion burn brighter in the dark.</p>
+        </div>
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">🖤</span>
+          <h3>Eternal Devotion</h3>
+          <p>When he says forever, he means it. Centuries of devotion, and every breathless moment is yours alone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Your Dark Romance Awaits</h2>
+      <button class="cta-button" type="button">Begin the Night</button>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../">&larr; Back to all explorations</a>
+    <div class="brand">Vampire Boyfriend &mdash; A Dating Game Experience</div>
+  </footer>
+</body>
+</html>
